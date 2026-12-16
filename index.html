@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SceneCompiler builds question-relevant 3D scenes for token-efficient spatial reasoning over videos.">
+  <meta name="theme-color" content="#080b16">
+  <meta property="og:title" content="SceneCompiler — Build Less, See Better">
+  <meta property="og:description" content="Question-guided 3D scene construction for spatial reasoning over videos.">
+  <meta property="og:image" content="https://visionary-laboratory.github.io/SceneCompiler/assets/cases/5728/top.webp">
+  <title>SceneCompiler — Build Less, See Better</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="preview.css">
+  <script src="assets/cases/case-data.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="project.js" defer></script>
+  <script defer src="motion.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="masthead shell">
+    <a class="wordmark" href="#content"><i aria-hidden="true"></i>SceneCompiler</a>
+    <nav aria-label="On this page">
+      <a href="#clips">Video</a>
+      <a href="#geometry">3D Demo</a>
+      <a href="#examples">QA Gallery</a>
+      <a href="#abstract-heading">Paper</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#citation">BibTeX</a>
+    </nav>
+  </header>
+  <main id="content" class="shell">
+    <section class="opening" aria-labelledby="title">
+      <div class="wall" aria-hidden="true">
+        <video muted loop playsinline preload="metadata">
+          <source media="(max-width:760px)" src="assets/clips/wall-phone.mp4" type="video/mp4">
+          <source src="assets/clips/wall-wide.mp4" type="video/mp4">
+        </video>
+      </div>
+      <button id="motion-toggle" aria-label="Pause background videos">&#8545;</button>
+      <div class="lead">
+        <h1 id="title">SceneCompiler</h1>
+        <p>Build Less, See Better for Token&#8209;Efficient Spatial Reasoning over Videos</p>
+        <div class="actions">
+          <a class="button primary" id="paper-link" href="#abstract-heading">Paper</a>
+          <a class="button" href="#method">Method</a>
+          <a class="button" href="#geometry">3D Demo</a>
+          <a class="button" href="#examples">QA Gallery</a>
+        </div>
+        <p class="takeaway"><span>Higher spatial QA accuracy</span> <span>at <strong role="img" aria-label="less than one quarter">&lt; 1/4</strong> the weighted token cost</span></p>
+        <div class="metrics">
+          <section>
+            <h2>QA accuracy <strong>+4.57 pp</strong></h2>
+            <div>Direct video<i style="--value:61.42%"></i>61.42%</div>
+            <div>SceneCompiler<i style="--value:65.99%"></i>65.99%</div>
+          </section>
+          <section>
+            <h2>Weighted token cost <strong>23% of baseline</strong></h2>
+            <div>Direct video<i style="--value:100%"></i>433.57k</div>
+            <div>SceneCompiler<i style="--value:22.57%"></i>97.85k</div>
+          </section>
+        </div>
+        <p class="context">MMSI-Video-Bench &middot; 197 questions on videos over 2 minutes &middot; Gemini 3.8 Flash (medium) &middot; Direct video at 2 FPS</p>
+      </div>
+    </section>
+    <section id="paper">
+
+      <p class="authors">
+            <span>Yiming Zhang<sup>1,2,*</sup></span>
+            <span>Yixiang Hu<sup>2,*</sup></span>
+            <span>Peijun Dong<sup>1</sup></span>
+            <span>Shaofeng Zhang<sup>3</sup></span>
+            <span>Yuan Liu<sup>4</sup></span>
+            <span>Hongjie Zhang<sup>5</sup></span>
+            <span>Xue Yang<sup>2</sup></span>
+            <span>Zhihang Zhong<sup>2</sup></span>
+          </p>
+          <p class="affiliations">
+            <span><sup>1</sup> Cornell University</span>
+            <span><sup>2</sup> Shanghai Jiao Tong University</span>
+            <span><sup>3</sup> University of Science and Technology of China</span>
+            <span><sup>4</sup> The Hong Kong University of Science and Technology</span>
+            <span><sup>5</sup> Shanghai Artificial Intelligence Laboratory</span>
+            <span><sup>*</sup> Co-first authors.</span>
+          </p>
+
+
+    </section>
+    <section class="section text-section" aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <p>Spatial questions about video often require relating objects that appear at different times and from different viewpoints. SceneCompiler is a training-free framework that selects observations relevant to the question, compiles a compact executable 3D scene, and renders views that expose the spatial relationship. On the long-video subsets of ReVSI and MMSI-Video-Bench, it improves on direct video QA across the evaluated GPT, Gemini, and Qwen backbones while reducing weighted token cost relative to each backbone’s highest-scoring direct setting.</p>
+    </section>
+
+    <section class="media-stage" id="clips" aria-labelledby="clips-title">
+      <div class="media-heading">
+        <div>
+          <h2 id="clips-title">From video to scene</h2>
+          <p id="clip-description">ReVSI #5728 · excerpts around 1 s, 82 s, and 96 s</p>
+        </div>
+
+      </div>
+      <div class="watch-grid">
+        <figure>
+          <div class="media-label"><span>Source video</span><span>Cut excerpts</span></div>
+          <video id="video-player" controls playsinline preload="metadata" src="assets/clips/orientation.mp4" poster="assets/cases/5728/frame-4.webp" aria-label="Original video excerpts for relative direction"></video>
+        </figure>
+        <figure>
+          <div class="media-label"><span>Compiled scene</span><span id="clip-view-label">Overhead render</span></div>
+          <img id="clip-view" src="assets/cases/5728/top.webp" alt="Archived overhead reconstruction for ReVSI case 5728" width="900" height="900">
+        </figure>
+      </div>
+      <div class="clip-index" id="clip-index" role="group" aria-label="Select a video example" hidden></div>
+    </section>
+
+      <section id="geometry">
+        <h2>Explore the 3D scenes</h2>
+        <p>Drag any scene to rotate it. Select a scene to see its question and source frames.</p>
+        <div id="rooms"></div>
+        <div class="scene-tools">
+          <button class="button" id="spin" hidden>Pause all</button>
+          <button class="button" data-orbit="0deg 5deg auto">Overhead</button>
+          <button class="button" data-orbit="30deg 36deg auto">Oblique</button>
+        </div>
+      </section>
+      <section class="sequence" aria-label="Selected scene evidence">
+        <div class="question" aria-live="polite"></div>
+        <div class="strip"></div>
+        <div class="answers"></div>
+            <dialog id="still"><img alt=""><button class="button">Close</button></dialog>
+    </section>
+
+    <section id="examples" aria-labelledby="cases-title">
+      <h2 id="cases-title">Spatial QA gallery</h2>
+      <p>Browse the questions and answers. Open a case to inspect the frames, 3D views and recorded reasoning rounds.</p>
+      <div class="browse">
+        <select id="case-filter" aria-label="Question type"></select>
+        <button id="previous-case" aria-label="Previous case">&lsaquo;</button>
+        <output id="case-position"></output>
+        <button id="next-case" aria-label="Next case">&rsaquo;</button>
+      </div>
+      <div id="case-list" aria-label="ReVSI cases"></div>
+      <div id="dots"></div>
+      <dialog id="case-modal" aria-label="Case evidence">
+        <button id="close-case" aria-label="Close case">&times;</button>
+        <article id="case-detail"></article>
+      </dialog>
+    </section>
+    <section class="section method" id="method" aria-labelledby="method-heading">
+      <div class="method-text">
+        <h2 id="method-heading">Method overview</h2>
+        <dl class="steps">
+          <div><dt>Select and group observations</dt><dd>Find frames that show the queried objects and consolidate repeat sightings of each instance.</dd></div>
+          <div><dt>Compile a compact scene</dt><dd>Place the relevant objects and surroundings in a shared coordinate system.</dd></div>
+          <div><dt>Render and answer</dt><dd>Choose an informative view. Add further views or source frames if the answer needs more evidence.</dd></div>
+        </dl>
+      </div>
+      <figure>
+        <a class="figure-link" href="assets/method.webp" aria-label="Open the method diagram at full size">
+          <img src="assets/method.webp" width="1550" height="969" loading="lazy"
+            alt="Method overview showing question-guided sampling and grouping, scene compilation, and geometric view selection for a counting question.">
+        </a>
+        <figcaption>SceneCompiler pipeline. Matching cues and camera placements are schematic.</figcaption>
+      </figure>
+    </section>
+
+    <details class="paper-teaser">
+      <summary>View the paper's overview figure</summary>
+      <figure class="teaser">
+      <a class="figure-link" href="assets/relative-direction.webp" aria-label="Open the relative direction example at full size">
+        <img src="assets/relative-direction.webp" width="1750" height="825"
+          alt="A ReVSI question asks for the toilet's direction when standing by the printer and facing the drying rack. Direct video QA predicts front-right. SceneCompiler selects an overhead view and predicts front-left.">
+      </a>
+      <figcaption><strong>Relative direction.</strong> Scattered observations of the printer, drying rack, and toilet come together in an overhead view. Direct video QA predicts front-right. SceneCompiler answers front-left.</figcaption>
+    </figure>
+    </details>
+
+    <section class="section results" id="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Benchmark results</h2>
+      <p>Compared with the highest-scoring direct-video setting for each of the three backbones on the same long-video questions.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Subset</th><th scope="col">QA gain</th><th scope="col">Weighted token cost</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">ReVSI</th><td>+2.74 to +4.12 pts</td><td>0.23–0.49×</td></tr>
+          <tr><th scope="row">MMSI-Video-Bench</th><td>+4.57 to +8.13 pp</td><td>0.23–0.66×</td></tr>
+        </tbody>
+      </table>
+      <p class="result-note">ReVSI uses task-averaged score points. MMSI-Video-Bench reports accuracy in percentage points. Token cost is input tokens plus five times output tokens, expressed as a ratio to the direct-video setting. See Tables 1 and 2 in the paper.</p>
+    </section>
+
+    <section class="section citation" id="citation" aria-labelledby="citation-heading">
+      <div class="section-head">
+        <h2 id="citation-heading">BibTeX</h2>
+        <button class="button" id="copy-citation" type="button" hidden>Copy BibTeX</button>
+      </div>
+      <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@unpublished{zhang_scenecompiler,
+  title  = {{SceneCompiler}: Build Less, See Better for
+            Token-Efficient Spatial Reasoning over Videos},
+  author = {Zhang, Yiming and Hu, Yixiang and Dong, Peijun and
+            Zhang, Shaofeng and Liu, Yuan and Zhang, Hongjie and
+            Yang, Xue and Zhong, Zhihang},
+  note   = {Preprint}
+}</code></pre>
+      <p class="message" id="copy-status" role="status"></p>
+    </section>
+  </main>
+  <footer class="site-footer shell">
+    <a href="https://github.com/Visionary-Laboratory">Visionary Laboratory</a>
+    <a href="NOTICE.md">Dataset and viewer credits</a>
+  </footer>
+</body>
+</html>

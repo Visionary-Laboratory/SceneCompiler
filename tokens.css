@@ -1,0 +1,31 @@
+/* Hallmark · macrostructure: Marquee Hero · tone: academic technical · anchor hue: blue teal */
+:root {
+  --color-paper: #fff;
+  --color-panel: #f3f7fa;
+  --color-card: #fff;
+  --color-ink: #152239;
+  --color-muted: #48576a;
+  --color-accent: #14657f;
+  --color-accent-deep: #0f536b;
+  --color-rule: #c8d6df;
+  --color-focus: #14657f;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, monospace;
+  --space-1: .5rem;
+  --space-2: .75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: clamp(3.5rem, 8vw, 7rem);
+  --text-small: .875rem;
+  --text-body: 1rem;
+  --text-intro: clamp(1.15rem, 2vw, 1.5rem);
+  --text-section: clamp(1.6rem, 3.1vw, 2.25rem);
+  --text-title: clamp(2rem, 5.5vw, 3.7rem);
+  --text-subtitle: clamp(1.3rem, 3.25vw, 2.6rem);
+  --rule-line: 1px solid var(--color-rule);
+  --radius-small: .45rem;
+  --radius-pill: 999px;
+}
