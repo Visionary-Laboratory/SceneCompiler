@@ -45,7 +45,8 @@ h1{font-size:min(6.8vw,96px);line-height:.94;letter-spacing:-.074em;font-weight:
 .figure-link{background:white}
 #paper{padding:52px 0;border-top:var(--rule-line);text-align:center}
 #paper h2{max-width:46ch;margin:0 auto 24px;text-wrap:balance}
-#paper a{display:inline-block;margin-top:20px}
+#paper .affiliations+.affiliations{align-items:baseline;margin-top:10px}
+#paper+.text-section{margin-top:clamp(28px,3vw,48px);padding-top:clamp(24px,2vw,36px)}
 .section{padding-top:50px}
 @media(max-width:1100px){
  .sequence{grid-template-columns:1fr}
