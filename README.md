@@ -4,10 +4,8 @@
 
 **Build Less, See Better for Token-Efficient Spatial Reasoning over Videos**
 
-[![arXiv](https://img.shields.io/badge/arXiv-2612.26210-B31B1B?style=for-the-badge)](https://arxiv.org/abs/2612.26210)
-[![Project Page](https://img.shields.io/badge/Project-Page-375AB8?style=for-the-badge)](https://visionary-laboratory.github.io/SceneCompiler/)
-[![3D Demo](https://img.shields.io/badge/3D-Demo-11776D?style=for-the-badge)](https://visionary-laboratory.github.io/SceneCompiler/#geometry)
-[![QA Gallery](https://img.shields.io/badge/QA-Gallery-68559D?style=for-the-badge)](https://visionary-laboratory.github.io/SceneCompiler/#examples)
+<a href="https://arxiv.org/abs/2612.26210"><img src="https://img.shields.io/badge/arXiv-2612.26210-b31b1b.svg" alt="arXiv"></a>
+<a href="https://visionary-laboratory.github.io/SceneCompiler/"><img src="https://img.shields.io/badge/Website-Project-blue" alt="Website"></a>
 
 </div>
 
