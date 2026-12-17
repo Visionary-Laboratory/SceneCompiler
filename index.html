@@ -17,6 +17,7 @@
   <script src="gallery.js" defer></script>
   <script src="project.js" defer></script>
   <script defer src="motion.js"></script>
+  <style>@media(max-width:760px){.masthead nav a[href*="arxiv.org"]{display:none}.actions{gap:5px}.actions .button{padding-inline:9px}}@media(max-width:375px){.actions .button{padding-inline:7px;font-size:12px}}</style>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -26,7 +27,7 @@
       <a href="#clips">Video</a>
       <a href="#geometry">3D Demo</a>
       <a href="#examples">QA Gallery</a>
-      <a href="#abstract-heading">Paper</a>
+      <a href="https://arxiv.org/abs/2612.26210">arXiv</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#citation">BibTeX</a>
@@ -45,8 +46,8 @@
         <h1 id="title">SceneCompiler</h1>
         <p>Build Less, See Better for Token&#8209;Efficient Spatial Reasoning over Videos</p>
         <div class="actions">
-          <a class="button primary" id="paper-link" href="#abstract-heading">Paper</a>
-          <a class="button" href="#method">Method</a>
+          <a class="button primary" id="paper-link" href="https://arxiv.org/abs/2612.26210">arXiv</a>
+          <a class="button" href="https://github.com/Visionary-Laboratory/SceneCompiler">GitHub</a>
           <a class="button" href="#geometry">3D Demo</a>
           <a class="button" href="#examples">QA Gallery</a>
         </div>
@@ -76,7 +77,7 @@
             <span>Yuan Liu<sup>4</sup></span>
             <span>Hongjie Zhang<sup>5</sup></span>
             <span>Xue Yang<sup>2</sup></span>
-            <span>Zhihang Zhong<sup>2</sup></span>
+            <span>Zhihang Zhong<sup>2,&dagger;</sup></span>
           </p>
           <p class="affiliations">
             <span><sup>1</sup> Cornell University</span>
@@ -85,6 +86,7 @@
             <span><sup>4</sup> The Hong Kong University of Science and Technology</span>
             <span><sup>5</sup> Shanghai Artificial Intelligence Laboratory</span>
             <span><sup>*</sup> Co-first authors.</span>
+            <span><sup>&dagger;</sup> <a href="mailto:zhongzhihang@sjtu.edu.cn">Corresponding author</a></span>
           </p>
 
 
@@ -189,7 +191,7 @@
           <tr><th scope="row">MMSI-Video-Bench</th><td>+4.57 to +8.13 pp</td><td>0.23–0.66×</td></tr>
         </tbody>
       </table>
-      <p class="result-note">ReVSI uses task-averaged score points. MMSI-Video-Bench reports accuracy in percentage points. Token cost is input tokens plus five times output tokens, expressed as a ratio to the direct-video setting. See Tables 1 and 2 in the paper.</p>
+      <p class="result-note">ReVSI uses task-averaged score points. MMSI-Video-Bench reports accuracy in percentage points. Token cost is input tokens plus five times output tokens, expressed as a ratio to the direct-video setting. See <a href="https://arxiv.org/pdf/2612.26210">Tables 1 and 2 in the paper</a>.</p>
     </section>
 
     <section class="section citation" id="citation" aria-labelledby="citation-heading">
@@ -197,20 +199,22 @@
         <h2 id="citation-heading">BibTeX</h2>
         <button class="button" id="copy-citation" type="button" hidden>Copy BibTeX</button>
       </div>
-      <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@unpublished{zhang_scenecompiler,
-  title  = {{SceneCompiler}: Build Less, See Better for
-            Token-Efficient Spatial Reasoning over Videos},
-  author = {Zhang, Yiming and Hu, Yixiang and Dong, Peijun and
-            Zhang, Shaofeng and Liu, Yuan and Zhang, Hongjie and
-            Yang, Xue and Zhong, Zhihang},
-  note   = {Preprint}
+      <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@misc{zhang2026scenecompiler,
+  title = {{SceneCompiler}: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos},
+  author = {Zhang, Yiming and Hu, Yixiang and Dong, Peijun and Zhang, Shaofeng and
+            Liu, Yuan and Zhang, Hongjie and Yang, Xue and Zhong, Zhihang},
+  year = {2026},
+  eprint = {2612.26210},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.26210}
 }</code></pre>
       <p class="message" id="copy-status" role="status"></p>
     </section>
   </main>
   <footer class="site-footer shell">
     <a href="https://github.com/Visionary-Laboratory">Visionary Laboratory</a>
-    <a href="NOTICE.md">Dataset and viewer credits</a>
+    <a href="https://github.com/Visionary-Laboratory/SceneCompiler/blob/site/NOTICE.md">Dataset and viewer credits</a>
   </footer>
 </body>
 </html>
