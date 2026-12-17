@@ -15,12 +15,14 @@ SceneCompiler selects video frames relevant to a spatial question, builds a comp
 
 ## Long-video results
 
-On 197 MMSI-Video-Bench questions about videos longer than two minutes, Gemini 3.8 Flash (medium) achieved **4.57 percentage points higher accuracy at 23% of the weighted token cost**. [Table 2](https://arxiv.org/html/2612.26210v1)
+With **GPT-6 Astra (high)**, SceneCompiler improved spatial QA on both long-video benchmarks at **about 1/6 of the weighted token cost** of direct video QA at 2 FPS. [Tables 1 and 2](https://arxiv.org/pdf/2612.26210#page=6)
 
-| Method | QA accuracy | Weighted token cost |
-| --- | ---: | ---: |
-| Direct video at 2 FPS | 61.42% | 433.57k |
-| SceneCompiler | **65.99%** | **97.85k** |
+| Benchmark | Direct video (2 FPS) | SceneCompiler | Gain | Weighted token cost per question (direct → ours) |
+| --- | ---: | ---: | ---: | ---: |
+| ReVSI (>3 min) | 83.59 | **87.66** | +4.07 points | 232.51k → **35.70k (15%)** |
+| MMSI-Video-Bench (>2 min) | 76.14% | **81.73%** | +5.59 pp | 124.11k → **21.24k (17%)** |
+
+ReVSI reports a composite score out of 100. MMSI-Video-Bench reports accuracy over 197 questions. Weighted token cost counts input tokens plus five times output tokens across all VLM calls.
 
 ## Method
 
